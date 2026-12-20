@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Enforce Required Fields Before Approval in monday.com (Pre-Flight Gates) — ClearSignOff</title>
+  <meta name="description" content="Stop incomplete purchase orders, contracts, and change requests from wasting approver time. Learn how to enforce mandatory columns, block self-approval conflicts, and run automated pre-flight gates in monday.com." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearsignoff-docs/guides/monday-required-fields-pre-flight-gates.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Enforce Required Fields Before Approval in monday.com (Pre-Flight Gates)" />
+  <meta property="og:description" content="Enforce required columns before sign-off, detect self-approval segregation-of-duties conflicts, and run automated readiness checks via monday Sidekick." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearsignoff-docs/guides/monday-required-fields-pre-flight-gates.html" />
+  <meta property="og:image" content="https://dayinportugal-coder.github.io/clearsignoff-docs/assets/gallery-2-policies.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Enforce Required Fields Before Approval in monday.com (Pre-Flight Gates)","description":"Stop incomplete purchase orders, contracts, and change requests from wasting approver time. Learn how to enforce mandatory columns, block self-approval conflicts, and run automated pre-flight gates in monday.com.","image":"https://dayinportugal-coder.github.io/clearsignoff-docs/assets/gallery-2-policies.png","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Pedro Carvalho Apps"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearsignoff-docs/guides/monday-required-fields-pre-flight-gates.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ClearSignOff","item":"https://dayinportugal-coder.github.io/clearsignoff-docs/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://dayinportugal-coder.github.io/clearsignoff-docs/guides/"},{"@type":"ListItem","position":3,"name":"Required Fields & Pre-Flight Gates","item":"https://dayinportugal-coder.github.io/clearsignoff-docs/guides/monday-required-fields-pre-flight-gates.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can monday.com natively block a Status change when required columns are empty?","acceptedAnswer":{"@type":"Answer","text":"monday.com WorkForms can enforce required fields at initial item creation, but once an item is on a board, users can freely change Status columns even when key fields like Amount, Vendor, or Cost Center are blank. ClearSignOff adds pre-flight validation gates directly before approval submission."}},{"@type":"Question","name":"Does ClearSignOff detect self-approval conflicts?","acceptedAnswer":{"@type":"Answer","text":"Yes. ClearSignOff checks segregation of duties during pre-flight readiness validation and flags or blocks cases where the requester is also listed as an approver on the chain."}},{"@type":"Question","name":"Can pre-flight readiness checks run automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can invoke ClearSignOff's automation block or monday Sidekick Skill ('Check Approval Readiness & Policy Risks') to inspect missing fields, triggered conditional stages, and SLA risk scores automatically."}}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">CS</span>
+      <span>ClearSignOff</span>
+      <span class="brand-sub">for monday.com</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html">Overview</a>
+      <a href="../how-to-use.html">How to Use</a>
+      <a href="../guides/index.html" aria-current="page">Guides</a>
+      <a href="../demo.html">Demo</a>
+      <a href="../pricing.html">Pricing</a>
+      <a href="../partners.html">Partners</a>
+      <a href="../support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">ClearSignOff</a> / <a href="./index.html">Guides</a> / Pre-Flight Gates</div>
+  <span class="eyebrow">Data Quality &amp; Governance</span>
+  <h1>How to Enforce Required Fields Before Approval in monday.com (Pre-Flight Gates)</h1>
+  <p class="lead">The single biggest drain on executive and finance approvers is reviewing half-finished items missing a cost center, vendor name, or contract attachment. Here is how to enforce mandatory pre-flight gates inside monday.com before any request reaches an approver's inbox.</p>
+  <div class="meta">Updated December 20, 2026 &middot; ClearSignOff for monday.com &middot; Built on monday code</div>
+
+  <h2>Why WorkForms alone don't solve required fields in monday.com</h2>
+  <p>monday.com WorkForms validate fields when an item is first submitted from an external form. However, internal workflows &mdash; purchase orders, hiring requisitions, client scope changes, and IT change tickets &mdash; are almost always created or edited directly on the board. Without a pre-flight gate:</p>
+  <ul>
+    <li><strong>Incomplete items reach approvers:</strong> A requester flips Status to <em>Ready for Approval</em> with a blank <code>Amount</code> or missing <code>Budget Owner</code>, forcing back-and-forth comments.</li>
+    <li><strong>Conditional routing misfires:</strong> If <code>Amount</code> is empty when a workflow starts, threshold rules like <code>Amount &gt;= 5,000</code> cannot fire reliably.</li>
+    <li><strong>Segregation-of-duties gaps slip through:</strong> Nobody catches that the person submitting a request is also assigned as Stage 1 approver.</li>
+  </ul>
+
+  <figure class="guide-figure">
+    <img src="../assets/gallery-2-policies.png" alt="ClearSignOff Policies and Pre-Flight Gates configuration screen inside monday.com" width="1920" height="960" loading="lazy" />
+    <figcaption>ClearSignOff Policies &amp; Gates tab: select mandatory pre-flight columns, configure conditional thresholds, and map Status column sync.</figcaption>
+  </figure>
+
+  <h2>Four checks ClearSignOff runs at every pre-flight gate</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Pre-Flight Check</th>
+          <th>What It Validates</th>
+          <th>Outcome on Failure</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Mandatory Columns</strong></td>
+          <td>Confirms every configured column (Numbers, Text, People, Status, Date, Files) is populated</td>
+          <td>Blocks submission and lists exact missing columns for the requester</td>
+        </tr>
+        <tr>
+          <td><strong>Threshold Evaluation</strong></td>
+          <td>Evaluates numeric or status conditions (e.g. <code>Amount &gt;= 5000</code>) against live board data</td>
+          <td>Dynamically attaches required Finance/Legal stages before routing</td>
+        </tr>
+        <tr>
+          <td><strong>Segregation of Duties</strong></td>
+          <td>Checks whether the requester matches an assigned approver</td>
+          <td>Flags self-approval conflict in the readiness check and audit trail</td>
+        </tr>
+        <tr>
+          <td><strong>Certified Snapshot</strong></td>
+          <td>Freezes the validated column values into the initial SHA-256 ledger event</td>
+          <td>Guarantees auditors see the exact values that passed pre-flight validation</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>How to enable pre-flight gates with Automation &amp; Sidekick</h2>
+  <ol>
+    <li><strong>Open Policies &amp; Gates:</strong> Inside the ClearSignOff Board View, edit your approval policy and check the columns that must be populated before submission (for example, <code>Vendor</code>, <code>Amount</code>, <code>Cost Center</code>, and <code>Supporting File</code>).</li>
+    <li><strong>Wire the automation block:</strong> Add the <em>Check approval readiness</em> recipe block or <em>Start Approval Chain on Item</em> automation so every request passes through the same gate automatically.</li>
+    <li><strong>Use the Sidekick Skill on demand:</strong> Operations managers can run <strong>ClearSignOff Governance Check</strong> in monday Sidekick to get an instant readiness report &mdash; missing fields, triggered conditional stages, self-approval flags, and a 0&ndash;100 SLA risk score &mdash; with zero external AI data sharing.</li>
+  </ol>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item">
+    <h3>Can monday.com natively block a Status change when required columns are empty?</h3>
+    <p>WorkForms enforce required fields only on initial form submission. Once an item lives on a board, ClearSignOff's pre-flight gates enforce mandatory columns before an approval chain can start.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Does ClearSignOff detect self-approval conflicts?</h3>
+    <p>Yes. Segregation-of-duties validation flags when a requester is also an approver on the target policy so compliance rules are respected automatically.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Can pre-flight checks run automatically?</h3>
+    <p>Yes &mdash; both via ClearSignOff's monday.com automation block and via the built-in monday Sidekick Governance Check skill.</p>
+  </div>
+
+  <div class="cta-box">
+    <h2>Stop chasing missing fields on monday.com</h2>
+    <p>Install ClearSignOff with a 14-day free trial and enforce required-field gates across your approval boards in minutes.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://auth.monday.com/oauth2/authorize?client_id=5dc690d40efbda7ffe1222b257aac9e4&response_type=install">Install ClearSignOff</a>
+      <a class="btn btn-secondary" href="../demo.html">Watch demo</a>
+      <a class="btn btn-secondary" href="./monday-iso-27001-soc2-audit-trail.html">Next: SHA-256 Audit Trails &rarr;</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="../index.html">Overview</a>
+      <a href="../how-to-use.html">How to Use</a>
+      <a href="../guides/index.html">Guides</a>
+      <a href="../demo.html">Demo</a>
+      <a href="../pricing.html">Pricing</a>
+      <a href="../partners.html">Partners</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../support.html">Support</a>
+    </div>
+    <div>More B2B apps by Pedro Carvalho Apps:
+      <a href="https://dayinportugal-coder.github.io/clearsubitems-docs/">ClearSubitems (monday.com)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/epicpivot/">EpicPivot (Jira)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearapprove/">ClearApprove (Confluence)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearsla/">ClearSLA (Jira &amp; JSM)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearcheck/">ClearCheck (Jira)</a>
+    </div>
+    <div>Published by Pedro Carvalho Apps &middot; Support: <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a></div>
+  </div>
+</footer>
+</body>
+</html>

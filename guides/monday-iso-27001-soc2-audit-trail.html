@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Create a Tamper-Evident SHA-256 Audit Trail in monday.com for ISO 27001 &amp; SOC 2 — ClearSignOff</title>
+  <meta name="description" content="Standard monday.com Activity Logs are not built for external compliance audits. Learn how to maintain a cryptographically hash-chained SHA-256 audit ledger and export 1-click PDF Audit Dossiers for ISO 27001 and SOC 2." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearsignoff-docs/guides/monday-iso-27001-soc2-audit-trail.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Create a Tamper-Evident SHA-256 Audit Trail in monday.com for ISO 27001 &amp; SOC 2" />
+  <meta property="og:description" content="Cryptographically hash-chained approval evidence, certified submission snapshots, and 1-click PDF/CSV compliance exports natively inside monday.com." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearsignoff-docs/guides/monday-iso-27001-soc2-audit-trail.html" />
+  <meta property="og:image" content="https://dayinportugal-coder.github.io/clearsignoff-docs/assets/gallery-3-audit.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Create a Tamper-Evident SHA-256 Audit Trail in monday.com for ISO 27001 & SOC 2","description":"Standard monday.com Activity Logs are not built for external compliance audits. Learn how to maintain a cryptographically hash-chained SHA-256 audit ledger and export 1-click PDF Audit Dossiers for ISO 27001 and SOC 2.","image":"https://dayinportugal-coder.github.io/clearsignoff-docs/assets/gallery-3-audit.png","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Pedro Carvalho Apps"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearsignoff-docs/guides/monday-iso-27001-soc2-audit-trail.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ClearSignOff","item":"https://dayinportugal-coder.github.io/clearsignoff-docs/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://dayinportugal-coder.github.io/clearsignoff-docs/guides/"},{"@type":"ListItem","position":3,"name":"SHA-256 Audit Trail for ISO 27001 & SOC 2","item":"https://dayinportugal-coder.github.io/clearsignoff-docs/guides/monday-iso-27001-soc2-audit-trail.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why isn't the native monday.com Activity Log enough for ISO 27001 or SOC 2 audits?","acceptedAnswer":{"@type":"Answer","text":"Native Activity Logs are operational logs subject to plan retention windows, do not cryptographically bind a decision to the exact field values at the time of approval, and require manual screenshots to assemble auditor evidence."}},{"@type":"Question","name":"How does ClearSignOff's SHA-256 hash chain work?","acceptedAnswer":{"@type":"Answer","text":"Every submission, approval, rejection, and change request is serialized with its timestamp, actor ID, stage, rationale, and certified field snapshot, then hashed with SHA-256 alongside the previous ledger entry's hash. Any tampering breaks the chain during live verification."}},{"@type":"Question","name":"What happens to the audit trail if an item is moved to another monday.com board?","acceptedAnswer":{"@type":"Answer","text":"Because ClearSignOff stores its append-only ledger in monday code storage keyed by item and account rather than fragile board columns, the complete cryptographic history survives board moves and column edits."}}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">CS</span>
+      <span>ClearSignOff</span>
+      <span class="brand-sub">for monday.com</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html">Overview</a>
+      <a href="../how-to-use.html">How to Use</a>
+      <a href="../guides/index.html" aria-current="page">Guides</a>
+      <a href="../demo.html">Demo</a>
+      <a href="../pricing.html">Pricing</a>
+      <a href="../partners.html">Partners</a>
+      <a href="../support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">ClearSignOff</a> / <a href="./index.html">Guides</a> / SHA-256 Audit Trail</div>
+  <span class="eyebrow">Compliance &amp; Auditability</span>
+  <h1>How to Create a Tamper-Evident SHA-256 Audit Trail in monday.com for ISO 27001 &amp; SOC 2</h1>
+  <p class="lead">When an ISO 27001, ISO 9001, or SOC 2 auditor asks who approved a vendor, production change, or access grant &mdash; and what the exact values were at the moment of sign-off &mdash; screenshots of monday.com Status columns are not enough. Here is how to produce verifiable cryptographic evidence natively.</p>
+  <div class="meta">Updated December 20, 2026 &middot; ClearSignOff for monday.com &middot; Built on monday code</div>
+
+  <h2>Where native monday.com logs fall short during audits</h2>
+  <p>External auditors look for four properties in approval evidence: <strong>attribution</strong> (who decided), <strong>immutability</strong> (proof nothing was altered after the fact), <strong>state binding</strong> (what exact amount, scope, or version was approved), and <strong>exportability</strong> (a clean artifact they can archive). Native monday.com boards miss three of those four:</p>
+  <ul>
+    <li><strong>Silent post-approval edits:</strong> A user can edit a purchase amount or scope column <em>after</em> a Status column was marked Approved, with no cryptographic link showing the discrepancy.</li>
+    <li><strong>Retention &amp; noise:</strong> Activity Logs mix trivial UI edits with high-stakes sign-offs and vary by subscription tier.</li>
+    <li><strong>Painful evidence gathering:</strong> Compliance leads spend hours stitching together CSV exports, Updates screenshots, and email threads before every audit cycle.</li>
+  </ul>
+
+  <figure class="guide-figure">
+    <img src="../assets/gallery-3-audit.png" alt="ClearSignOff Audit Ledger showing SHA-256 Verified status and PDF/CSV export controls inside monday.com" width="1920" height="960" loading="lazy" />
+    <figcaption>ClearSignOff Audit Ledger: live SHA-256 chain verification, searchable decision history, and 1-click Audit Dossier PDF &amp; Compliance Pack CSV exports.</figcaption>
+  </figure>
+
+  <h2>How ClearSignOff's cryptographic ledger works</h2>
+  <ol>
+    <li><strong>Certified field snapshot on submission:</strong> The moment an item enters an approval chain, ClearSignOff snapshots the required column values (for example, Vendor, Amount, Cost Center, and Effective Date) into the submission event.</li>
+    <li><strong>Append-only SHA-256 hash chaining:</strong> Each event &mdash; submission, stage approval, change request, or rejection &mdash; computes <code>SHA-256(previousHash + canonicalEventPayload)</code>. Altering any historical record invalidates every downstream hash.</li>
+    <li><strong>Live integrity verification:</strong> Inside the <strong>Audit Ledger</strong> tab, clicking <strong>Verify SHA-256 Chain</strong> recomputes the full chain on demand and displays a <code>SHA-256 Verified</code> badge when every link matches.</li>
+    <li><strong>Survives board moves:</strong> Ledger entries persist in isolated <code>monday code</code> storage, so archiving or moving an approved item to an execution board never breaks its audit trail.</li>
+  </ol>
+
+  <h2>Audit Artifacts Ready for External Reviewers</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Export Format</th>
+          <th>Best Used For</th>
+          <th>What It Contains</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Audit Dossier PDF</strong> (single item)</td>
+          <td>SOC 2 sample testing, vendor onboarding files, ISO 27001 change tickets</td>
+          <td>Policy metadata, certified field snapshot, stage-by-stage timestamps, approver identities, rationales, and SHA-256 verification digest</td>
+        </tr>
+        <tr>
+          <td><strong>Compliance Pack CSV</strong> (date range)</td>
+          <td>Quarterly internal audits, Finance reconciliations, GRC imports</td>
+          <td>Structured event ledger across all board items within a selected date window, including event hashes and chain status</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong>Data residency &amp; zero third-party egress:</strong> ClearSignOff runs 100% on <code>monday code</code> inside monday.com's infrastructure. No approval records, column snapshots, or audit trails ever leave monday.com to an external server or third-party AI provider.
+  </div>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item">
+    <h3>Why isn't the native monday.com Activity Log enough for ISO 27001 or SOC 2 audits?</h3>
+    <p>Activity Logs do not cryptographically bind an approval to the exact column values at decision time, and they cannot prove that no entries were altered or omitted without manual cross-checking.</p>
+  </div>
+  <div class="faq-item">
+    <h3>How does ClearSignOff's SHA-256 hash chain work?</h3>
+    <p>Each ledger record hashes its canonical payload together with the preceding record's SHA-256 digest. Re-verifying the chain immediately flags any gap or modification.</p>
+  </div>
+  <div class="faq-item">
+    <h3>What happens if an approved item is moved to another board?</h3>
+    <p>The audit ledger remains intact and verifiable inside ClearSignOff because records are stored in <code>monday code</code> storage independently of board column mutations.</p>
+  </div>
+
+  <div class="cta-box">
+    <h2>Make your next ISO 27001 or SOC 2 audit effortless</h2>
+    <p>Install ClearSignOff on monday.com with a 14-day free trial and export your first verified Audit Dossier PDF in minutes.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://auth.monday.com/oauth2/authorize?client_id=5dc690d40efbda7ffe1222b257aac9e4&response_type=install">Install ClearSignOff</a>
+      <a class="btn btn-secondary" href="../demo.html">Watch demo</a>
+      <a class="btn btn-secondary" href="./monday-multi-stage-approval-workflow.html">&larr; Multi-Stage Workflows</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="../index.html">Overview</a>
+      <a href="../how-to-use.html">How to Use</a>
+      <a href="../guides/index.html">Guides</a>
+      <a href="../demo.html">Demo</a>
+      <a href="../pricing.html">Pricing</a>
+      <a href="../partners.html">Partners</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../support.html">Support</a>
+    </div>
+    <div>More B2B apps by Pedro Carvalho Apps:
+      <a href="https://dayinportugal-coder.github.io/clearsubitems-docs/">ClearSubitems (monday.com)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/epicpivot/">EpicPivot (Jira)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearapprove/">ClearApprove (Confluence)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearsla/">ClearSLA (Jira &amp; JSM)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearcheck/">ClearCheck (Jira)</a>
+    </div>
+    <div>Published by Pedro Carvalho Apps &middot; Support: <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a></div>
+  </div>
+</footer>
+</body>
+</html>
