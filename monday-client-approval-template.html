@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>monday.com Client Approval Board Template</title>
+  <meta name="description" content="Copy-paste monday.com client and internal sign-off board template with approval stages, required-field gates, rejection reasons, and audit logs." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearsignoff-docs/monday-client-approval-template.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Pedro Carvalho" />
+  <meta name="theme-color" content="#0073ea" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ClearSignOff for monday.com" />
+  <meta property="og:title" content="monday.com Client Approval Board Template" />
+  <meta property="og:description" content="Copy-paste monday.com client and internal sign-off board template with approval stages, required-field gates, rejection reasons, and audit logs." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearsignoff-docs/monday-client-approval-template.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:creator" content="@_peterk" />
+  <meta name="twitter:title" content="monday.com Client Approval Board Template" />
+  <meta name="twitter:description" content="Copy-paste monday.com client and internal sign-off board template with approval stages, required-field gates, rejection reasons, and audit logs." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230073ea%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2742%27%20font-family%3D%27system-ui%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3ESO%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"monday.com Client & Internal Approval Workflow Board Template","description":"Copy-paste monday.com client and internal sign-off board template with approval stages, required-field gates, rejection reasons, and audit logs.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearsignoff-docs/monday-client-approval-template.html"},{"@type":"HowTo","name":"Set up a client and internal approval board in monday.com","description":"Build a structured monday.com approval board with pre-flight field gates, sequential sign-offs, rejection reasons, and an immutable audit trail.","step":[{"@type":"HowToStep","position":1,"name":"Create the five approval groups","text":"Organize your board into Draft & Pre-Flight, Internal Review, Client Sign-Off, Approved & Locked, and Revisions Requested."},{"@type":"HowToStep","position":2,"name":"Add mandatory request and sign-off columns","text":"Include Client, Deliverable Link, Contract Value (€), Owner, Internal Approver, Client Approver, Approval Stage, and Rejection Reason."},{"@type":"HowToStep","position":3,"name":"Configure pre-flight required-field gates in ClearSignOff","text":"Require Deliverable Link, Contract Value (€), and Internal Approver to be filled before an item can enter review, and enable self-approval conflict detection."},{"@type":"HowToStep","position":4,"name":"Define sequential stages and euro thresholds","text":"Route Stage 1 to Internal Approver, Stage 2 to Client Approver, and add Finance automatically when Contract Value (€) is 5,000 or higher."},{"@type":"HowToStep","position":5,"name":"Export SHA-256 PDF Audit Dossiers on completion","text":"Once signed off, export the tamper-evident PDF Audit Dossier and attach it to the client invoice or compliance folder."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why shouldn't I run client approvals using only a monday.com Status column?","acceptedAnswer":{"@type":"Answer","text":"Anyone with board edit access can flip a Status column to Approved without checking required fields, logging a reason, or freezing a snapshot of the deliverable link and euro value at the moment of sign-off."}},{"@type":"Question","name":"How does ClearSignOff handle rejected deliverables?","acceptedAnswer":{"@type":"Answer","text":"When an approver rejects an item, ClearSignOff records the mandatory rejection reason, reviewer identity, and timestamp in the immutable SHA-256 audit ledger, then routes the item back for revision without erasing the prior review history."}},{"@type":"Question","name":"Can I add an extra Finance sign-off automatically for high-value contracts?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add a conditional threshold rule in your ClearSignOff policy—for example, adding Finance whenever Contract Value (€) is greater than or equal to 5,000."}},{"@type":"Question","name":"Does ClearSignOff prevent someone from approving their own deliverable?","acceptedAnswer":{"@type":"Answer","text":"Yes. ClearSignOff detects self-approval conflicts during pre-flight checks so the item submitter cannot sign off on their own work."}},{"@type":"Question","name":"Does my client or contract data leave monday.com?","acceptedAnswer":{"@type":"Answer","text":"No. ClearSignOff runs 100% natively on monday code with zero external LLM or third-party AI API egress."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pedro Carvalho Apps","item":"https://dayinportugal-coder.github.io/"},{"@type":"ListItem","position":2,"name":"ClearSignOff","item":"https://dayinportugal-coder.github.io/clearsignoff-docs/"},{"@type":"ListItem","position":3,"name":"Client Approval Board Template","item":"https://dayinportugal-coder.github.io/clearsignoff-docs/monday-client-approval-template.html"}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark">SO</span>
+      <span>ClearSignOff</span>
+      <span class="brand-sub">for monday.com</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="./index.html">Overview</a>
+      <a href="./how-to-use.html">How to Use</a>
+      <a href="./guides/index.html" aria-current="page">Guides</a>
+      <a href="./demo.html">Demo</a>
+      <a href="./pricing.html">Pricing</a>
+      <a href="./partners.html">Partners</a>
+      <a href="./support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="https://dayinportugal-coder.github.io/">App Hub</a> / <a href="./index.html">ClearSignOff</a> / Client Approval Template</div>
+  <span class="eyebrow">monday.com Approval Template &amp; Blueprint</span>
+  <h1>monday.com Client &amp; Internal Approval Workflow Board Template</h1>
+  <p class="lead">A reliable client approval board in monday.com needs five clear groups, mandatory pre-flight columns (deliverable link, euro value, and assigned reviewers), explicit rejection reasons, and an immutable sign-off record. Copy the board structure below and pair it with ClearSignOff so no deliverable gets approved by accident or disputed at invoicing.</p>
+
+  <h2>1. Copy-paste board structure (5 groups)</h2>
+  <ul>
+    <li><strong>Draft &amp; Pre-Flight:</strong> Deliverables being prepared; blocked from entering review until mandatory columns are filled.</li>
+    <li><strong>Stage 1 — Internal Review:</strong> Account lead or QA verifies scope, pricing, and links before the client sees anything.</li>
+    <li><strong>Stage 2 — Client Sign-Off:</strong> Ready for formal stakeholder approval (plus conditional Finance/Legal review for high-value contracts).</li>
+    <li><strong>Approved &amp; Locked:</strong> Signed-off items with frozen field snapshots and downloadable PDF Audit Dossiers.</li>
+    <li><strong>Revisions Requested:</strong> Rejected deliverables with logged rejection reasons ready for a fresh review cycle.</li>
+  </ul>
+
+  <h2>2. Board columns blueprint</h2>
+  <table>
+    <thead>
+      <tr><th>Column Name</th><th>monday.com Type</th><th>Pre-Flight Gate?</th><th>Example Row</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Deliverable Name</strong></td><td>Item Name</td><td>Required</td><td>Q1 Brand Guidelines v2.1</td></tr>
+      <tr><td><strong>Client / Account</strong></td><td>Text or Connect Boards</td><td>Required</td><td>Nordic Logistics GmbH</td></tr>
+      <tr><td><strong>Contract Value (€)</strong></td><td>Numbers (unit: €)</td><td>Required</td><td>€7,500</td></tr>
+      <tr><td><strong>Deliverable Link</strong></td><td>Link / Files</td><td>Required</td><td>Link to frozen PDF / Figma release</td></tr>
+      <tr><td><strong>Deliverable Owner</strong></td><td>People</td><td>Required</td><td>Account Manager</td></tr>
+      <tr><td><strong>Internal Approver</strong></td><td>People</td><td>Required</td><td>Creative Director</td></tr>
+      <tr><td><strong>Client / Executive Approver</strong></td><td>People</td><td>Required</td><td>VP Marketing (Guest)</td></tr>
+      <tr><td><strong>Approval Stage</strong></td><td>Status</td><td>Managed by ClearSignOff</td><td>Stage 2: Client Sign-Off</td></tr>
+      <tr><td><strong>Rejection Reason</strong></td><td>Long Text</td><td>Required on Reject</td><td>Update pricing table on slide 8</td></tr>
+      <tr><td><strong>Last Sign-Off Timestamp</strong></td><td>Date / Audit Ledger</td><td>Immutable (SHA-256)</td><td>2026-12-23 14:18 UTC</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Recommended ClearSignOff policy blueprint</h2>
+  <p>Once your board columns are in place, configure this three-part policy inside ClearSignOff (see our <a href="./monday-approval-workflow-signoff.html">Documented Approval Workflow guide</a> for screenshots):</p>
+  <ol>
+    <li><strong>Pre-flight gate:</strong> Block submission if <em>Deliverable Link</em>, <em>Contract Value (€)</em>, or <em>Internal Approver</em> is blank. Enable <strong>self-approval conflict detection</strong> so the Deliverable Owner cannot approve their own item.</li>
+    <li><strong>Sequential routing with conditional threshold:</strong>
+      <ul>
+        <li><em>Stage 1 (Internal QA):</em> Requires <code>ALL</code> assigned Internal Approvers to sign off.</li>
+        <li><em>Stage 2 (Client Sign-Off):</em> Routes to Client Approver (<code>ANY</code> or <code>ALL</code> depending on stakeholder count).</li>
+        <li><em>Conditional Stage 3 (Finance &amp; Legal):</em> Triggers automatically only when <code>Contract Value (€) &gt;= 5000</code>.</li>
+      </ul>
+    </li>
+    <li><strong>Tamper-evident snapshot &amp; dossier:</strong> Every submission and decision is hash-chained (SHA-256) and survives board moves. When Stage 2 (or 3) completes, export the 1-click <strong>PDF Audit Dossier</strong> or Compliance Pack CSV and store it alongside the client invoice.</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Why the field snapshot matters:</strong> If someone edits the <em>Deliverable Link</em> or changes <em>Contract Value (€)</em> from €7,500 to €9,200 after the client clicks Approve, ClearSignOff's certified submission snapshot proves exactly what was approved—and when. Read more in our <a href="./monday-signoff-audit-trail-guide.html">Approval Audit Trail guide</a>.
+  </div>
+
+  <h2>4. Common approval bottlenecks &amp; fixes</h2>
+  <ul>
+    <li><strong>Client forgets to check monday.com:</strong> Keep pending reviews visible in ClearSignOff's Executive Inbox queue and use the built-in Governance Assistant to spot SLA bottlenecks before invoicing deadlines slip.</li>
+    <li><strong>Scope disputes after sign-off:</strong> Never overwrite an approved item for a new change order. Duplicate the item as "Change Order #2 (€1,800)" so the original signed-off SHA-256 dossier stays intact.</li>
+    <li><strong>Silent Status-column edits:</strong> Restrict direct edits to the Approval Stage column via monday.com column permissions so transitions happen only through documented ClearSignOff decisions.</li>
+  </ul>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item">
+    <h3>Why shouldn't I run client approvals using only a monday.com Status column?</h3>
+    <p>Anyone with board edit access can flip a Status column to Approved without checking required fields, logging a rejection reason, or freezing a snapshot of what the item contained at sign-off.</p>
+  </div>
+  <div class="faq-item">
+    <h3>How does ClearSignOff handle rejected deliverables?</h3>
+    <p>ClearSignOff logs the rejection reason, reviewer, and timestamp in the immutable SHA-256 audit ledger, then routes the item back for revision while preserving full history of earlier rounds.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Can I add an extra Finance sign-off automatically for high-value contracts?</h3>
+    <p>Yes. Add a conditional threshold rule such as <code>Contract Value (€) &gt;= 5000</code> so Finance or Legal is inserted automatically only on qualifying items.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Does ClearSignOff prevent someone from approving their own deliverable?</h3>
+    <p>Yes. Pre-flight checks flag and block self-approval conflicts automatically.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Does my client or contract data leave monday.com?</h3>
+    <p>No. ClearSignOff runs 100% natively on monday code with zero external LLM or third-party AI API egress.</p>
+  </div>
+
+  <div class="cta-box">
+    <h2>Put this approval template to work on monday.com</h2>
+    <p>Watch the 35-second walkthrough or test ClearSignOff on your own board with a 14-day free trial.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="./demo.html">Watch demo</a>
+      <a class="btn btn-secondary" href="./how-to-use.html">How to Use</a>
+      <a class="btn btn-secondary" href="./monday-signoff-audit-trail-guide.html">Audit trail guide</a>
+      <a class="btn btn-secondary" href="./index.html">App overview</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="./index.html">Overview</a>
+      <a href="./how-to-use.html">How to Use</a>
+      <a href="./guides/index.html">Guides</a>
+      <a href="./demo.html">Demo</a>
+      <a href="./pricing.html">Pricing</a>
+      <a href="./partners.html">Partners</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./terms.html">Terms</a>
+      <a href="./support.html">Support</a>
+      <a href="https://dayinportugal-coder.github.io/">All B2B Apps</a>
+    </div>
+    <div>More B2B apps by Pedro Carvalho:
+      <a href="https://dayinportugal-coder.github.io/">App Hub</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearsubitems-docs/">ClearSubitems (monday.com)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/matchledger-sheets/">MatchLedger (Google Sheets)</a>
+    </div>
+    <div>Vendor: Pedro Carvalho &middot; <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a></div>
+  </div>
+</footer>
+</body>
+</html>

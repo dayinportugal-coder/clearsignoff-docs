@@ -31,6 +31,7 @@
 - [Privacy Policy — ClearSignOff for monday.com](https://dayinportugal-coder.github.io/clearsignoff-docs/privacy.html): Multi-stage approval workflows, required-field pre-flight gates, and immutable ISO 27001 / SOC 2 PDF audit dossiers for monday.com boards.
 - [Support — ClearSignOff for monday.com](https://dayinportugal-coder.github.io/clearsignoff-docs/support.html): Multi-stage approval workflows, required-field pre-flight gates, and immutable ISO 27001 / SOC 2 PDF audit dossiers for monday.com boards.
 - [Terms of Service — ClearSignOff for monday.com](https://dayinportugal-coder.github.io/clearsignoff-docs/terms.html): Multi-stage approval workflows, required-field pre-flight gates, and immutable ISO 27001 / SOC 2 PDF audit dossiers for monday.com boards.
+- [monday.com Client Approval Board Template](https://dayinportugal-coder.github.io/clearsignoff-docs/monday-client-approval-template.html): Copy-paste monday.com client and internal sign-off board template with approval stages, required-field gates, rejection reasons, and audit logs.
 
 ## Frequently Asked Questions
 - **Can ClearSignOff require specific monday.com columns to be filled before sign-off?** Yes. Pre-flight gates check mandatory columns before an item can enter or complete an approval stage.
