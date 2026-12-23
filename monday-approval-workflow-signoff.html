@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build a Documented Approval Workflow in monday.com</title>
+  <meta name="description" content="Set up multi-stage sequential and parallel approval sign-offs, required-field gates, and threshold routing inside monday.com." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearsignoff-docs/monday-approval-workflow-signoff.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Build a Documented Approval Workflow in monday.com" />
+  <meta property="og:description" content="Replace informal Status-column approvals with multi-stage sign-offs, pre-flight required-field gates, and conditional routing in monday.com." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearsignoff-docs/monday-approval-workflow-signoff.html" />
+  <link rel="stylesheet" href="./guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to Build a Documented Approval Workflow in monday.com","description":"Step-by-step guide to building multi-stage sequential and parallel approval sign-offs with pre-flight field gates in monday.com.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearsignoff-docs/monday-approval-workflow-signoff.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why isn't a plain monday.com Status column enough for formal approvals?","acceptedAnswer":{"@type":"Answer","text":"A basic Status column cannot enforce multi-stage sequences, parallel ANY/ALL voting, conditional thresholds like amount >= €5,000, or mandatory fields before submission. Worse, any editor can flip the status to Approved without a signed record of what the fields held at that moment."}},{"@type":"Question","name":"Can ClearSignOff route approvals conditionally based on budget or deal size?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can add threshold rules such as amount >= 5000 so Finance or Legal is inserted into the approval chain automatically only when an item crosses your threshold."}},{"@type":"Question","name":"What is the difference between ANY and ALL parallel approval stages?","acceptedAnswer":{"@type":"Answer","text":"In an ANY stage, the first designated approver who signs off completes that stage. In an ALL stage, every listed approver must approve before the item advances to the next stage."}},{"@type":"Question","name":"Does ClearSignOff send board data to external AI APIs?","acceptedAnswer":{"@type":"Answer","text":"No. ClearSignOff runs on monday code with zero third-party AI API egress, including its Governance Assistant and Sidekick skills."}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark">SO</span>
+      <span>ClearSignOff</span>
+      <span class="brand-sub">for monday.com</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="./index.html">Overview</a>
+      <a href="./how-to-use.html">How to Use</a>
+      <a href="./guides/index.html" aria-current="page">Guides</a>
+      <a href="./demo.html">Demo</a>
+      <a href="./pricing.html">Pricing</a>
+      <a href="./support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="https://dayinportugal-coder.github.io/">B2B App Hub</a> / <a href="./index.html">ClearSignOff</a> / Approval Workflow &amp; Sign-Off
+  </nav>
+  <span class="eyebrow">Workflow Guide &middot; monday.com</span>
+  <h1>How to Build a Documented Approval &amp; Sign-Off Workflow in monday.com</h1>
+  <p class="lead">Most teams start managing purchase orders, contracts, or SOP releases in monday.com with a single Status column labeled "Pending / Approved / Rejected". That works for five people until a requester approves their own €8,000 invoice, skips Legal review, or submits an item with blank cost center fields.</p>
+  <p class="meta">Updated December 23, 2026 &middot; By Pedro Carvalho &middot; 6 min read</p>
+
+  <h2>Where native Status-column approvals break down</h2>
+  <p>Standard monday.com automations notify people when a status changes, but they do not enforce approval governance:</p>
+  <ul>
+    <li><strong>No pre-flight validation:</strong> Requesters can flip an item to "Ready for Approval" while budget, vendor name, or due date columns are still empty, forcing approvers to reject and chase details in Updates.</li>
+    <li><strong>Messy multi-stage chains:</strong> Modeling Stage 1 (Team Lead) &rarr; Stage 2 (Finance &amp; Legal in parallel) takes half a dozen extra Status columns and brittle automation recipes.</li>
+    <li><strong>No self-approval guardrails:</strong> Without explicit conflict checks, the person who created a request can sometimes click Approved on their own row.</li>
+    <li><strong>No certified snapshot:</strong> If someone edits the amount from €1,200 to €12,000 <em>after</em> sign-off, a plain Status column still says Approved.</li>
+  </ul>
+
+  <h2>Comparison: Native Status Columns vs. ClearSignOff</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Requirement</th>
+          <th>Native Status + Automations</th>
+          <th>ClearSignOff on monday.com</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sequential &amp; parallel stages (<code>ANY</code> / <code>ALL</code>)</td>
+          <td>Requires multiple extra columns &amp; recipes</td>
+          <td>Built into one policy per board</td>
+        </tr>
+        <tr>
+          <td>Conditional routing (e.g. <code>amount &gt;= 5000</code>)</td>
+          <td>Manual IF branches per stage</td>
+          <td>Threshold rule inserts Finance/Legal automatically</td>
+        </tr>
+        <tr>
+          <td>Required fields before submission</td>
+          <td>Not enforced on Status change</td>
+          <td>Pre-flight field gate blocks incomplete items</td>
+        </tr>
+        <tr>
+          <td>Self-approval conflict check</td>
+          <td>No</td>
+          <td>Detected before approval</td>
+        </tr>
+        <tr>
+          <td>Proof of values at sign-off</td>
+          <td>Scattered in Activity Log</td>
+          <td>Certified field snapshot + SHA-256 Audit Dossier PDF</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Step-by-step: Configure a 3-stage sign-off workflow</h2>
+  <p>Here is how finance, procurement, and operations teams set up a documented approval flow using <a href="./index.html">ClearSignOff</a>:</p>
+  <ol>
+    <li><strong>Add the Board View and Item View:</strong> On your target board, click <strong>+ Add View</strong> and add <strong>ClearSignOff — Approval Command Center</strong>. Open an item and add the <strong>ClearSignOff — Sign-Off &amp; Audit Trail</strong> Item View so approvers can sign off inline.</li>
+    <li><strong>Define your policy in Policies &amp; Gates:</strong>
+      <ul>
+        <li>Add <strong>Stage 1 (Department Lead)</strong> as an <code>ANY</code> stage so either primary or backup lead can clear it.</li>
+        <li>Add <strong>Stage 2 (Finance &amp; Legal)</strong> as an <code>ALL</code> stage with a conditional threshold such as <code>amount &gt;= 5000</code>, so low-value requests skip Legal automatically.</li>
+      </ul>
+    </li>
+    <li><strong>Select required pre-flight columns:</strong> Mark mandatory columns (such as Vendor, Amount, Cost Center, and Attachment) so incomplete requests are blocked before they hit an approver's inbox.</li>
+    <li><strong>Map your Status column:</strong> Link your board's existing Status column so ClearSignOff syncs labels cleanly for <em>Pending</em>, <em>Approved</em>, <em>Changes Requested</em>, and <em>Rejected</em>.</li>
+    <li><strong>Trigger automatically via recipe:</strong> Add the <strong>Start Approval Chain on Item</strong> recipe so moving an item to "Ready for Approval" launches the chain and captures a certified field snapshot.</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Faster setup:</strong> Open the built-in <strong>Governance Assistant</strong> (or the Sidekick skill <em>Generate Approval Policy Blueprint</em>) to inspect your board's existing columns and propose a structured multi-stage policy — running 100% on monday code with zero external LLM egress.
+  </div>
+
+  <h2>Next step: Lock down audit evidence</h2>
+  <p>Once your approval stages are running, make sure your compliance evidence holds up during an audit. Read our companion guide on <a href="./monday-signoff-audit-trail-guide.html">preventing unauthorized status changes and keeping a SHA-256 approval audit trail in monday.com</a>.</p>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item">
+    <h3>Why isn't a plain monday.com Status column enough for formal approvals?</h3>
+    <p>A Status column cannot block incomplete submissions, prevent self-approvals, route conditionally by amount, or freeze a tamper-evident snapshot of what the item contained when it was approved.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Can ClearSignOff route approvals conditionally based on budget?</h3>
+    <p>Yes. Add a threshold rule such as <code>amount &gt;= 5000</code> in your policy so Finance or Legal is added only when an item meets that condition.</p>
+  </div>
+  <div class="faq-item">
+    <h3>What is the difference between ANY and ALL approval stages?</h3>
+    <p><code>ANY</code> completes the stage as soon as one assigned approver signs off; <code>ALL</code> requires unanimous sign-off from every approver in that stage.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Does ClearSignOff send board data to third-party AI services?</h3>
+    <p>No. ClearSignOff runs natively on monday code with zero external AI API egress.</p>
+  </div>
+
+  <div class="cta-box">
+    <h2>See ClearSignOff running on a live monday.com board</h2>
+    <p>Watch the short product walkthrough or start a 14-day free trial with flat workspace pricing.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="./demo.html">Watch demo</a>
+      <a class="btn btn-secondary" href="./how-to-use.html">Setup guide</a>
+      <a class="btn btn-secondary" href="./pricing.html">View pricing</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="./index.html">Overview</a>
+      <a href="./how-to-use.html">How to Use</a>
+      <a href="./guides/index.html">Guides</a>
+      <a href="./demo.html">Demo</a>
+      <a href="./pricing.html">Pricing</a>
+      <a href="./partners.html">Partners</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./terms.html">Terms</a>
+      <a href="./support.html">Support</a>
+      <a href="https://dayinportugal-coder.github.io/">All B2B Apps</a>
+    </div>
+    <div>More B2B apps by Pedro Carvalho:
+      <a href="https://dayinportugal-coder.github.io/">App Hub</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearsubitems-docs/">ClearSubitems (monday.com)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/matchledger-sheets/">MatchLedger (Google Sheets)</a>
+    </div>
+    <div>Vendor: Pedro Carvalho &middot; <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a></div>
+  </div>
+</footer>
+</body>
+</html>

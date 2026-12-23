@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>monday.com Approval Audit Trail &amp; Status Controls</title>
+  <meta name="description" content="Prevent unauthorized status edits, flag self-approval conflicts, and export SHA-256 audit dossiers natively in monday.com." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearsignoff-docs/monday-signoff-audit-trail-guide.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="monday.com Approval Audit Trail &amp; Status Controls" />
+  <meta property="og:description" content="Troubleshooting and compliance guide for stopping unauthorized status edits and keeping a SHA-256 approval audit trail in monday.com." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearsignoff-docs/monday-signoff-audit-trail-guide.html" />
+  <link rel="stylesheet" href="./guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Preventing Unauthorized Status Changes & Keeping an Audit Trail in monday.com","description":"How to stop informal status edits, detect self-approval conflicts, and keep a SHA-256 tamper-evident approval audit trail in monday.com.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearsignoff-docs/monday-signoff-audit-trail-guide.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you stop team members from manually changing an Approval Status column in monday.com?","acceptedAnswer":{"@type":"Answer","text":"Restrict editing permissions on the Status column to board owners or automation owners, and drive all status transitions through ClearSignOff so only designated stage approvers can move an item to Approved, Changes Requested, or Rejected."}},{"@type":"Question","name":"Why is the default monday.com Activity Log not enough for ISO 27001 or SOC 2 audits?","acceptedAnswer":{"@type":"Answer","text":"The Activity Log mixes routine edits with approvals, has retention limits depending on plan tier, does not cryptographically link events, and can lose context when items are moved across boards."}},{"@type":"Question","name":"Does ClearSignOff's audit trail survive if an item is moved to another board?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every submission and decision is written to ClearSignOff's SHA-256 hash-chained Audit Ledger and survives board moves."}},{"@type":"Question","name":"How do I hand approval evidence to an external auditor?","acceptedAnswer":{"@type":"Answer","text":"Open the Audit Ledger tab in ClearSignOff, click Verify SHA-256 Chain to confirm integrity live, and export either a single-item Audit Dossier PDF or a date-range Compliance Pack CSV."}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark">SO</span>
+      <span>ClearSignOff</span>
+      <span class="brand-sub">for monday.com</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="./index.html">Overview</a>
+      <a href="./how-to-use.html">How to Use</a>
+      <a href="./guides/index.html" aria-current="page">Guides</a>
+      <a href="./demo.html">Demo</a>
+      <a href="./pricing.html">Pricing</a>
+      <a href="./support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="https://dayinportugal-coder.github.io/">B2B App Hub</a> / <a href="./index.html">ClearSignOff</a> / Approval Audit Trail Guide
+  </nav>
+  <span class="eyebrow">Compliance &amp; Troubleshooting &middot; monday.com</span>
+  <h1>Preventing Unauthorized Status Changes &amp; Keeping an Approval Audit Trail in monday.com</h1>
+  <p class="lead">During an ISO 9001, ISO 27001, SOC 2, or procurement audit, auditors rarely ask "do you use a project tracker?" They ask two sharper questions: <em>who had authority to approve this change</em>, and <em>can you prove nobody edited the numbers or flipped the status afterward?</em></p>
+  <p class="meta">Updated December 23, 2026 &middot; By Pedro Carvalho &middot; 6 min read</p>
+
+  <h2>Four audit gaps in standard monday.com boards</h2>
+  <ol>
+    <li><strong>Unrestricted Status edits:</strong> Anyone with board edit rights can click a Status cell and switch it to <code>Approved</code>, bypassing Finance or Quality review entirely.</li>
+    <li><strong>Post-approval field drift:</strong> A vendor quote is approved at €2,400, then someone updates the Amount column to €4,800 a day later. The green Approved badge stays untouched.</li>
+    <li><strong>Self-approval conflicts:</strong> Without an automated check, a requester who is also listed in a department group can approve their own submission.</li>
+    <li><strong>Fragile Activity Log evidence:</strong> Taking screenshots of the Activity Log is slow, mixes minor edits with sign-offs, and breaks down when items move to an archive or fulfillment board.</li>
+  </ol>
+
+  <h2>How to lock down approvals and keep a tamper-evident ledger</h2>
+  <p>Pair monday.com's column permissions with <a href="./index.html">ClearSignOff</a> to close all four gaps:</p>
+  <ol>
+    <li><strong>Restrict the Status column:</strong> In monday.com column settings, restrict editing on your Approval Status column so regular contributors cannot click <code>Approved</code> manually. Let ClearSignOff's Status Column Sync update it automatically on Pending, Approved, Changes Requested, and Rejected.</li>
+    <li><strong>Capture a certified field snapshot on submission:</strong> Configure Required Pre-Flight Columns in ClearSignOff. When an item enters the chain, ClearSignOff blocks missing fields, flags self-approval conflicts, and records a certified snapshot of the submitted column values.</li>
+    <li><strong>Run pre-flight readiness &amp; risk checks:</strong> Use the built-in <strong>Check Approval Readiness &amp; Policy Risks</strong> Sidekick skill to inspect missing fields, triggered conditional stages, self-approval conflicts, and an SLA risk score (0&ndash;100) before bottlenecks build up.</li>
+    <li><strong>Verify and export from the Audit Ledger:</strong> Every submission and decision is cryptographically hash-chained with SHA-256 and persists even if the item moves to another board. Open the <strong>Audit Ledger</strong> tab, click <strong>Verify SHA-256 Chain</strong>, and export a 1-click <strong>Audit Dossier PDF</strong> (single item) or <strong>Compliance Pack CSV</strong> (date range).</li>
+  </ol>
+
+  <h2>Troubleshooting common audit &amp; permission issues</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Symptom</th>
+          <th>Likely Cause</th>
+          <th>Fix</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Status column still editable by requesters</td>
+          <td>Column edit permissions left open to all board subscribers</td>
+          <td>Restrict Status column editing to board owners; drive changes through ClearSignOff Status Sync.</td>
+        </tr>
+        <tr>
+          <td>Item blocked at submission</td>
+          <td>One or more Required Pre-Flight Columns are blank or a self-approval conflict was detected</td>
+          <td>Populate the missing mandatory fields or assign an independent approver for that stage.</td>
+        </tr>
+        <tr>
+          <td>Need proof after archiving an item to another board</td>
+          <td>Relying on board-local Activity Log</td>
+          <td>Search the item in ClearSignOff's <strong>Audit Ledger</strong> tab and export the Audit Dossier PDF — hash-chained records survive board moves.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Need to design the approval stages first? Read our setup walkthrough on <a href="./monday-approval-workflow-signoff.html">building a documented approval and sign-off workflow in monday.com</a>.</p>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item">
+    <h3>How do you stop team members from manually changing an Approval Status column?</h3>
+    <p>Lock the Status column's edit permissions in monday.com to board owners and let ClearSignOff update the status automatically when designated approvers sign off.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Why isn't monday.com's Activity Log sufficient for formal audits?</h3>
+    <p>The Activity Log mixes routine edits with sign-offs, lacks cryptographic tamper detection, and is tedious to compile into auditor-ready packets across moved or archived items.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Does ClearSignOff's audit trail survive board moves?</h3>
+    <p>Yes. Submission snapshots and approval events live in ClearSignOff's SHA-256 hash-chained Audit Ledger and remain intact even when items move between boards.</p>
+  </div>
+  <div class="faq-item">
+    <h3>What export formats does ClearSignOff provide for auditors?</h3>
+    <p>You can verify SHA-256 chain integrity live and export either a single-item <strong>Audit Dossier PDF</strong> or a date-range <strong>Compliance Pack CSV</strong>.</p>
+  </div>
+
+  <div class="cta-box">
+    <h2>Audit-ready approvals inside monday.com</h2>
+    <p>Explore the live walkthrough or try ClearSignOff free for 14 days on your workspace.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="./demo.html">Watch demo</a>
+      <a class="btn btn-secondary" href="./index.html">App overview</a>
+      <a class="btn btn-secondary" href="./pricing.html">View pricing</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="./index.html">Overview</a>
+      <a href="./how-to-use.html">How to Use</a>
+      <a href="./guides/index.html">Guides</a>
+      <a href="./demo.html">Demo</a>
+      <a href="./pricing.html">Pricing</a>
+      <a href="./partners.html">Partners</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./terms.html">Terms</a>
+      <a href="./support.html">Support</a>
+      <a href="https://dayinportugal-coder.github.io/">All B2B Apps</a>
+    </div>
+    <div>More B2B apps by Pedro Carvalho:
+      <a href="https://dayinportugal-coder.github.io/">App Hub</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearsubitems-docs/">ClearSubitems (monday.com)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/matchledger-sheets/">MatchLedger (Google Sheets)</a>
+    </div>
+    <div>Vendor: Pedro Carvalho &middot; <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a></div>
+  </div>
+</footer>
+</body>
+</html>
