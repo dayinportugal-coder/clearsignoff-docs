@@ -1,0 +1,38 @@
+# ClearSignOff for monday.com
+
+> Multi-stage approval workflows, required-field pre-flight gates, and immutable ISO 27001 / SOC 2 PDF audit dossiers for monday.com boards.
+
+## Overview
+- **Publisher:** Pedro Carvalho (Day in Portugal)
+- **Platform:** monday.com
+- **Website:** https://dayinportugal-coder.github.io/clearsignoff-docs/
+- **Product Suite Hub:** https://dayinportugal-coder.github.io/
+- **Support & Contact:** dayinportugal@gmail.com
+- **Last Updated:** 2026-12-23
+
+## Key Capabilities
+- Centralized approval inbox for reviewers across monday.com boards.
+- Configurable multi-stage sign-off policies (sequential or parallel reviewers).
+- Required-field pre-flight gates that block approval requests until mandatory columns are filled.
+- Tamper-evident audit trail and one-click PDF approval dossier export for ISO 27001 & SOC 2.
+
+## Pages & Documentation
+- [ClearSignOff — Product Walkthrough](https://dayinportugal-coder.github.io/clearsignoff-docs/demo.html): 35-second walkthrough of ClearSignOff for monday.com: approval inbox, multi-stage policies and SHA-256 audit ledger.
+- [monday.com Approval & Audit Guides — ClearSignOff](https://dayinportugal-coder.github.io/clearsignoff-docs/guides/): Practical playbooks for multi-stage approval workflows, required-field pre-flight gates, and SHA-256 tamper-evident audit trails in monday.com.
+- [How to Create a Tamper-Evident SHA-256 Audit Trail in monday.com for ISO 27001 & SOC 2 — ClearSignOff](https://dayinportugal-coder.github.io/clearsignoff-docs/guides/monday-iso-27001-soc2-audit-trail.html): Standard monday.com Activity Logs are not built for external compliance audits. Learn how to maintain a cryptographically hash-chained SHA-256 audit ledger and export 1-click PDF Audit Dossiers for ISO 27001 and SOC 2.
+- [How to Build a Multi-Stage Approval Workflow in monday.com Without Manual Chasing — ClearSignOff](https://dayinportugal-coder.github.io/clearsignoff-docs/guides/monday-multi-stage-approval-workflow.html): Replace fragile status columns and Slack reminders with structured sequential or parallel multi-stage approval workflows, conditional thresholds, and a unified Approval Inbox in monday.com.
+- [How to Enforce Required Fields Before Approval in monday.com (Pre-Flight Gates) — ClearSignOff](https://dayinportugal-coder.github.io/clearsignoff-docs/guides/monday-required-fields-pre-flight-gates.html): Stop incomplete purchase orders, contracts, and change requests from wasting approver time. Learn how to enforce mandatory columns, block self-approval conflicts, and run automated pre-flight gates in monday.com.
+- [How to Use — ClearSignOff for monday.com](https://dayinportugal-coder.github.io/clearsignoff-docs/how-to-use.html): Step-by-step setup guide for ClearSignOff: policies, required-field gates, Sidekick skills, and SHA-256 audit exports.
+- [ClearSignOff — monday.com Approvals & Audit Ledger](https://dayinportugal-coder.github.io/clearsignoff-docs/): Multi-stage approval workflows, required-field pre-flight gates, and a SHA-256 tamper-evident audit ledger natively inside monday.com.
+- [Build a Documented Approval Workflow in monday.com](https://dayinportugal-coder.github.io/clearsignoff-docs/monday-approval-workflow-signoff.html): Set up multi-stage sequential and parallel approval sign-offs, required-field gates, and threshold routing inside monday.com.
+- [monday.com Approval Audit Trail & Status Controls](https://dayinportugal-coder.github.io/clearsignoff-docs/monday-signoff-audit-trail-guide.html): Prevent unauthorized status edits, flag self-approval conflicts, and export SHA-256 audit dossiers natively in monday.com.
+- [Solution Partner & Agency Program — Pedro Carvalho Apps (Atlassian & monday.com)](https://dayinportugal-coder.github.io/clearsignoff-docs/partners.html): 100% async Solution Partner & Agency Program for Atlassian Solution Partners and monday.com Certified Partners across all 6 apps by Pedro Carvalho Apps.
+- [Pricing — ClearSignOff for monday.com](https://dayinportugal-coder.github.io/clearsignoff-docs/pricing.html): Flat workspace pricing for ClearSignOff on monday.com: Team ($49/mo), Business ($99/mo), Enterprise ($149/mo). 14-day free trial.
+- [Privacy Policy — ClearSignOff for monday.com](https://dayinportugal-coder.github.io/clearsignoff-docs/privacy.html): Multi-stage approval workflows, required-field pre-flight gates, and immutable ISO 27001 / SOC 2 PDF audit dossiers for monday.com boards.
+- [Support — ClearSignOff for monday.com](https://dayinportugal-coder.github.io/clearsignoff-docs/support.html): Multi-stage approval workflows, required-field pre-flight gates, and immutable ISO 27001 / SOC 2 PDF audit dossiers for monday.com boards.
+- [Terms of Service — ClearSignOff for monday.com](https://dayinportugal-coder.github.io/clearsignoff-docs/terms.html): Multi-stage approval workflows, required-field pre-flight gates, and immutable ISO 27001 / SOC 2 PDF audit dossiers for monday.com boards.
+
+## Frequently Asked Questions
+- **Can ClearSignOff require specific monday.com columns to be filled before sign-off?** Yes. Pre-flight gates check mandatory columns before an item can enter or complete an approval stage.
+- **Does ClearSignOff export audit logs for compliance reviews?** Yes. ClearSignOff records every decision, reviewer, comment, and timestamp and exports a clean PDF audit dossier.
+- **Can I see ClearSignOff in action before installing?** Yes. A 35-second walkthrough video is available on the Demo page at clearsignoff-docs/demo.html.

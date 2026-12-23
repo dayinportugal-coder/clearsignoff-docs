@@ -12,6 +12,21 @@
   <meta property="og:url" content="https://dayinportugal-coder.github.io/clearsignoff-docs/monday-signoff-audit-trail-guide.html" />
   <link rel="stylesheet" href="./guides.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Preventing Unauthorized Status Changes & Keeping an Audit Trail in monday.com","description":"How to stop informal status edits, detect self-approval conflicts, and keep a SHA-256 tamper-evident approval audit trail in monday.com.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearsignoff-docs/monday-signoff-audit-trail-guide.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you stop team members from manually changing an Approval Status column in monday.com?","acceptedAnswer":{"@type":"Answer","text":"Restrict editing permissions on the Status column to board owners or automation owners, and drive all status transitions through ClearSignOff so only designated stage approvers can move an item to Approved, Changes Requested, or Rejected."}},{"@type":"Question","name":"Why is the default monday.com Activity Log not enough for ISO 27001 or SOC 2 audits?","acceptedAnswer":{"@type":"Answer","text":"The Activity Log mixes routine edits with approvals, has retention limits depending on plan tier, does not cryptographically link events, and can lose context when items are moved across boards."}},{"@type":"Question","name":"Does ClearSignOff's audit trail survive if an item is moved to another board?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every submission and decision is written to ClearSignOff's SHA-256 hash-chained Audit Ledger and survives board moves."}},{"@type":"Question","name":"How do I hand approval evidence to an external auditor?","acceptedAnswer":{"@type":"Answer","text":"Open the Audit Ledger tab in ClearSignOff, click Verify SHA-256 Chain to confirm integrity live, and export either a single-item Audit Dossier PDF or a date-range Compliance Pack CSV."}}]}]}</script>
+
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Pedro Carvalho" />
+  <meta name="theme-color" content="#0073ea" />
+  <meta property="og:site_name" content="ClearSignOff for monday.com" />
+  <meta property="og:image" content="https://dayinportugal-coder.github.io/clearsignoff-docs/assets/gallery-1-inbox.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@_peterk" />
+  <meta name="twitter:title" content="monday.com Approval Audit Trail &amp; Status Controls" />
+  <meta name="twitter:description" content="Prevent unauthorized status edits, flag self-approval conflicts, and export SHA-256 audit dossiers natively in monday.com." />
+  <meta name="twitter:image" content="https://dayinportugal-coder.github.io/clearsignoff-docs/assets/gallery-1-inbox.png" />
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Pedro Carvalho Apps", "item": "https://dayinportugal-coder.github.io/"}, {"@type": "ListItem", "position": 2, "name": "ClearSignOff", "item": "https://dayinportugal-coder.github.io/clearsignoff-docs/"}, {"@type": "ListItem", "position": 3, "name": "monday.com Approval Audit Trail & Status Controls", "item": "https://dayinportugal-coder.github.io/clearsignoff-docs/monday-signoff-audit-trail-guide.html"}]}
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230073ea%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2742%27%20font-family%3D%27system-ui%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3ESO%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
 <header class="site-header">
